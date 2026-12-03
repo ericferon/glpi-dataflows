@@ -30,8 +30,8 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginDataflowsDestUri extends CommonDropdown {
 
-   static $rightname = "plugin_dataflows";
-   var $can_be_translated  = true;
+   static string $rightname = "plugin_dataflows";
+    var bool $can_be_translated  = true;
    
    static function getTypeName($nb=0) {
 

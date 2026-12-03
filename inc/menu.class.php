@@ -25,7 +25,7 @@
  */
  
 class PluginDataflowsMenu extends CommonGLPI {
-   static $rightname = 'plugin_dataflows';
+   static string $rightname = 'plugin_dataflows';
 
    static function getMenuName() {
       return _n('Dataflow', 'Dataflows', 2, 'dataflows');
@@ -36,7 +36,7 @@ class PluginDataflowsMenu extends CommonGLPI {
 
       $menu                                           = [];
       $menu['title']                                  = self::getMenuName();
-      $menu['page']                                   = "/".Plugin::getWebDir('dataflows', false)."/front/dataflow.php";
+      $menu['page']                                   = $CFG_GLPI['root_doc'] . "/plugins/dataflows/front/dataflow.php";
       $menu['links']['search']                        = PluginDataflowsDataflow::getSearchURL(false);
       if (PluginDataflowsDataflow::canCreate()) {
          $menu['links']['add']                        = PluginDataflowsDataflow::getFormURL(false);

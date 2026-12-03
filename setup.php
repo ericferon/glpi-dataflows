@@ -23,12 +23,12 @@
  along with Dataflows. If not, see <http://www.gnu.org/licenses/>.
  --------------------------------------------------------------------------
  */
-define('PLUGIN_DATAFLOWS_VERSION', '3.0.14');
+define('PLUGIN_DATAFLOWS_VERSION', '3.0.15');
 
 // Minimal GLPI version, inclusive
-define('PLUGIN_DATAFLOWS_MIN_GLPI', '10.0.0');
+define('PLUGIN_DATAFLOWS_MIN_GLPI', '12.0.0');
 // Maximum GLPI version, exclusive
-define('PLUGIN_DATAFLOWS_MAX_GLPI', '11.0.99');
+define('PLUGIN_DATAFLOWS_MAX_GLPI', '12.0.99');
 
 // Init the hooks of the plugins -Needed
 function plugin_init_dataflows() {
@@ -55,7 +55,7 @@ function plugin_init_dataflows() {
    //Plugin::registerClass('PluginDataflowsDataflow_Item',
    //                      ['ticket_types' => true]);
 
-   $CFG_GLPI['impact_asset_types']['PluginDataflowsDataflow'] = Plugin::getWebDir("dataflows", false)."/dataflows.png";
+   $CFG_GLPI['impact_asset_types']['PluginDataflowsDataflow'] = $CFG_GLPI['root_doc'] . "/plugins/dataflows/dataflows.png";
 
    // Add links to other plugins
    $types = ['PluginAccountsAccount'];

@@ -1,6 +1,10 @@
 # dataflows
 Plugin dataflows pour GLPI
 
+## This plugin will not be maintained anymore after GLPI core V12
+(as I have now been retired for 2 years :-)<br/>
+By creating a new "asset definition" in V12, you can likely achieve similar functionality.
+
 Ce plugin vous permet de gérer l'inventaire des flux de données (applications source et destination, type de connection, format d'échange, fréquence et calendrier de transfert, ...) et de les associer à des éléments de l'inventaire.
 > * Inventaire des applications
 > * Utilisable depuis le helpdesk

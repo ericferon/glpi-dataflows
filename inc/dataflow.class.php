@@ -30,9 +30,9 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginDataflowsDataflow extends CommonDBTM {
 
-   public $dohistory=true;
-   static $rightname = "plugin_dataflows";
-   protected $usenotepad         = true;
+   public bool $dohistory=true;
+   static string $rightname = "plugin_dataflows";
+   protected bool $usenotepad         = true;
    
    static $types = ['Computer','Software', 'SoftwareLicense', 'Contract', 'Project', 'ProjectTask', 'PluginAccountsAccount', "PluginDataflowsSwcomponent", "Certificate", "Appliance", "PluginDataflowsDataflow"];
 
@@ -720,14 +720,14 @@ class PluginDataflowsDataflow extends CommonDBTM {
                         'used'   => $p['used']];
 
       $out .= Ajax::updateItemOnSelectEvent($field_id,"show_".$p['name'].$rand,
-                                            Plugin::getWebDir("dataflows")."/ajax/dropdownFlowgroupDataflows.php",
+                                            $CFG_GLPI['root_doc'] . "/plugins/dataflows/ajax/dropdownFlowgroupDataflows.php",
                                             $params, false);
       $out .= "<span id='show_".$p['name']."$rand'>";
       $out .= "</span>\n";
 
       $params['flowgroup'] = 0;
       $out .= Ajax::updateItem("show_".$p['name'].$rand,
-                               Plugin::getWebDir("dataflows")."/ajax/dropdownFlowgroupDataflows.php",
+                               $CFG_GLPI['root_doc'] . "/plugins/dataflows/ajax/dropdownFlowgroupDataflows.php",
                                $params, false);
       if ($p['display']) {
          echo $out;

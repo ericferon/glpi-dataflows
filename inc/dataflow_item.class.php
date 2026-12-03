@@ -31,15 +31,15 @@ if (!defined('GLPI_ROOT')) {
 class PluginDataflowsDataflow_Item extends CommonDBRelation {
 
    // From CommonDBRelation
-   static public $itemtype_1 = "PluginDataflowsDataflow";
-   static public $items_id_1 = 'plugin_dataflows_dataflows_id';
-   static public $take_entity_1 = false ;
+   static public ?string $itemtype_1 = "PluginDataflowsDataflow";
+   static public ?string $items_id_1 = 'plugin_dataflows_dataflows_id';
+   static public bool $take_entity_1 = false ;
     
-   static public $itemtype_2 = 'itemtype';
-   static public $items_id_2 = 'items_id';
-   static public $take_entity_2 = true ;
+   static public ?string $itemtype_2 = 'itemtype';
+   static public ?string $items_id_2 = 'items_id';
+   static public bool $take_entity_2 = true ;
    
-   static $rightname = "plugin_dataflows";
+   static string $rightname = "plugin_dataflows";
 
    
    /*static function getTypeName($nb=0) {

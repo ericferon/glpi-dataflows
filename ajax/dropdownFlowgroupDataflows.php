@@ -39,10 +39,13 @@ if (isset($_POST["flowgroup"])) {
 
    // Clean used array
    if (isset($_POST['used']) && is_array($_POST['used']) && (count($_POST['used']) > 0)) {
-      $query = "SELECT `id`
-                FROM `glpi_plugin_dataflows_dataflows`
-                WHERE `id` IN (".implode(',',$_POST['used']).")
-                      AND `plugin_dataflows_flowgroups_id` = '".$_POST["flowgroup"]."'";
+      $query = [
+            'SELECT' => ['glpi_plugin_dataflows_dataflows' => ['id']
+						 ],
+            'FROM' => 'glpi_plugin_dataflows_dataflows',
+            'WHERE' => ['plugin_dataflows_flowgroups_id' => $_POST["flowgroup"],
+                        'id' => [implode(',',$_POST['used'])]]
+			];
 
       foreach ($DB->request($query) AS $data) {
          $used[$data['id']] = $data['id'];

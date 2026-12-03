@@ -24,7 +24,7 @@
  --------------------------------------------------------------------------
  */
 class PluginDataflowsConfigdfMenu extends CommonGLPI {
-   static $rightname = 'plugin_dataflows_configuration';
+   static string $rightname = 'plugin_dataflows_configuration';
 
    static function getMenuName() {
       return _n('Dataflows configuration', 'Dataflows configuration', 2, 'dataflows');
@@ -35,7 +35,7 @@ class PluginDataflowsConfigdfMenu extends CommonGLPI {
 
 		$menu                                           = [];
 		$menu['title']                                  = self::getMenuName();
-		$menu['page']                                   = "/".Plugin::getWebDir('dataflows', false)."/front/configdf.php";
+		$menu['page']                                   = $CFG_GLPI['root_doc'] . "/plugins/dataflows/front/configdf.php";
 		$menu['links']['search']                        = PluginDataflowsConfigdf::getSearchURL(false);
 		if (PluginDataflowsConfigdf::canCreate()) {
 			$menu['links']['add']                        = PluginDataflowsConfigdf::getFormURL(false);
